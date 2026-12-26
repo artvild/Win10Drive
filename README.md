@@ -22,3 +22,13 @@ o de la tarjeta SD hacia OneDrive (solo sube; nunca borra nada).
 ## Notas
 
 - La firma del paquete para la tienda se genera en Visual Studio (Proyecto → Tienda → Crear paquetes).
+
+## Licencia
+
+Win10Drive es software libre: puedes redistribuirlo y/o modificarlo bajo los términos de la
+Licencia Pública General de GNU, versión 3, publicada por la Free Software Foundation.
+
+Copyright © 2026 ArtVild.
+
+Este programa se distribuye con la esperanza de que sea útil, pero SIN NINGUNA GARANTÍA. Consulta
+el archivo [LICENSE](LICENSE) para más detalles.
