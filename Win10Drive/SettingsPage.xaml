@@ -1,0 +1,118 @@
+﻿<Page
+    x:Class="Win10Drive.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win10Drive"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d" SizeChanged="Page_SizeChanged">
+
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Height="54" Margin="6,0,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Width="48" Height="48" Background="Transparent" BorderThickness="0" Click="Menu_Click">
+                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE700;" FontSize="20"/>
+            </Button>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE713;" FontSize="22" Margin="0,3,12,0"/>
+                <TextBlock x:Name="TitleBlock" Text="Configuración" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="20,0,20,16">
+
+                <TextBlock x:Name="AccountHeader" Text="OneDrive" FontSize="28" FontWeight="Light" Margin="0,8,0,4"/>
+                <TextBlock x:Name="AccountStateText" FontSize="18" Opacity="0.6" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <Button x:Name="AccountButton" HorizontalAlignment="Left" Click="AccountButton_Click"/>
+                <TextBlock x:Name="AccountError" Foreground="OrangeRed" TextWrapping="Wrap"
+                           Margin="0,6,0,0" Visibility="Collapsed"/>
+
+                <StackPanel x:Name="StoragePanel" Margin="0,24,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="StorageHeader" FontSize="20" Margin="0,0,0,8"/>
+                    <ProgressBar x:Name="StorageBar" Minimum="0" Maximum="1" Height="6"/>
+                    <TextBlock x:Name="StorageText" FontSize="18" Opacity="0.6" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <TextBlock x:Name="SyncHeader" Text="Sincronización" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <TextBlock x:Name="SyncIntro" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <Button x:Name="SyncManageButton" HorizontalAlignment="Left" MinWidth="160" Click="SyncManage_Click"/>
+                <TextBlock x:Name="SyncCountText" FontSize="13" Opacity="0.7" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                <ToggleSwitch x:Name="SyncAutoSwitch" Margin="0,4,0,0" Toggled="SyncAuto_Toggled"/>
+                <ToggleSwitch x:Name="SyncWifiSwitch" Toggled="SyncWifi_Toggled"/>
+                <TextBlock x:Name="SyncAutoHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <Button x:Name="SyncRunButton" HorizontalAlignment="Left" MinWidth="160" Margin="0,6,0,0" Click="SyncRun_Click"/>
+                <ProgressBar x:Name="SyncProgress" Minimum="0" Maximum="1" Margin="0,10,0,0" Visibility="Collapsed"/>
+                <TextBlock x:Name="SyncStatusText" FontSize="14" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                <Button x:Name="SyncErrorsButton" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="Collapsed" Click="SyncErrors_Click"/>
+                <TextBlock x:Name="SyncLastText" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,2,0,0"/>
+
+                <TextBlock x:Name="SecurityHeader" Text="Seguridad" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <ToggleSwitch x:Name="PinSwitch" Toggled="PinSwitch_Toggled"/>
+                <TextBlock x:Name="PinHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,-6,0,0"/>
+                <Button x:Name="ChangePinButton" HorizontalAlignment="Left" MinWidth="160" Margin="0,8,0,0"
+                        Click="ChangePin_Click" Visibility="Collapsed"/>
+                <ToggleSwitch x:Name="BiometricSwitch" Margin="0,4,0,0" Visibility="Collapsed" Toggled="BiometricSwitch_Toggled"/>
+                <TextBlock x:Name="BiometricHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,-6,0,0" Visibility="Collapsed"/>
+                <ComboBox x:Name="PinLockCombo" HorizontalAlignment="Left" Margin="0,8,0,0" Visibility="Collapsed"
+                          SelectionChanged="PinLockCombo_SelectionChanged"/>
+
+                <TextBlock x:Name="CacheHeader" Text="Caché" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="ClearCacheButton" HorizontalAlignment="Left" MinWidth="160" Click="ClearCache_Click"/>
+                    <TextBlock x:Name="CacheSizeText" Grid.Column="1" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </Grid>
+                <TextBlock x:Name="CacheHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                <TextBlock x:Name="LanguageHeader" Text="Idioma" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <ComboBox x:Name="LanguageCombo" HorizontalAlignment="Left"
+                          SelectionChanged="LanguageCombo_SelectionChanged"/>
+
+                <TextBlock x:Name="ThemeHeader" Text="Tema" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <RadioButton x:Name="ThemeLight" GroupName="AppTheme" Tag="light" Checked="Theme_Checked"/>
+                <RadioButton x:Name="ThemeDark" GroupName="AppTheme" Tag="dark" Checked="Theme_Checked"/>
+                <RadioButton x:Name="ThemeSystem" GroupName="AppTheme" Tag="system" Checked="Theme_Checked"/>
+                <TextBlock x:Name="ThemeHint" FontSize="12" Opacity="0.6" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
+                <TextBlock x:Name="AboutHeader" Text="Acerca de" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <StackPanel Orientation="Horizontal" Background="Transparent" Tapped="AboutTitle_Tapped">
+                    <TextBlock x:Name="AboutName" Text="Win10Drive" FontSize="17" FontWeight="SemiBold"/>
+                    <Grid Width="26" Height="26" Margin="10,0,0,0" VerticalAlignment="Center"
+                          Background="{ThemeResource SystemControlHighlightAccentBrush}">
+                        <BitmapIcon UriSource="ms-appx:///Assets/AppGlyph.png" Width="16" Height="16" Foreground="White"/>
+                    </Grid>
+                </StackPanel>
+                <TextBlock x:Name="AboutText" FontSize="14" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                <TextBlock x:Name="AboutDeveloper" FontSize="14" Opacity="0.8" Margin="0,6,0,0"/>
+                <TextBlock x:Name="AboutVersion" FontSize="14" Opacity="0.8" Margin="0,0,0,0"/>
+
+                <!-- Pruebas internas: oculto; se activa tocando 5 veces "Win10Drive" en Acerca de -->
+                <StackPanel x:Name="TestsPanel" Visibility="Collapsed">
+                <TextBlock x:Name="TestsHeader" Text="Pruebas internas" FontSize="24" FontWeight="Light" Margin="0,18,0,4"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="PerfButton" HorizontalAlignment="Left" MinWidth="160" Click="Perf_Click"/>
+                    <TextBlock x:Name="TestsHint" Grid.Column="1" FontSize="12" Opacity="0.6" Margin="12,0,0,0"
+                               VerticalAlignment="Center" TextWrapping="Wrap"/>
+                </Grid>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

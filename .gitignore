@@ -1,0 +1,12 @@
+# Visual Studio: archivos generados y ajustes personales
+bin/
+obj/
+.vs/
+AppPackages/
+BundleArtifacts/
+*.user
+*.suo
+
+# Claves de firma y secretos: nunca al repositorio
+*.pfx
+Secrets.cs
